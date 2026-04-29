@@ -1,14 +1,11 @@
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 from pydantic import Field
 
+
 class Settings(BaseSettings):
-    DATABASE_URL: str = Field(
-        default="postgresql://postgres:Tishelayo@localhost:5432/event_db",
-        env="DATABASE_URL"
-    )
-    
-    class Config:
-        env_file = ".env"
-        case_sensitive = True
+    DATABASE_URL: str = Field(..., env="DATABASE_URL")
+
+    model_config = SettingsConfigDict(env_file=".env", case_sensitive=True)
+
 
 settings = Settings()
